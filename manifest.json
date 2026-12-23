@@ -1,0 +1,17 @@
+{
+  "name": "Traductor de Voz IA",
+  "short_name": "Traductor",
+  "description": "Traductor instantáneo de español a inglés con voz",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

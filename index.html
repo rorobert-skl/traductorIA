@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traductor y Tutor IA</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="contenedor">
+    <!-- Selector Principal de Modo -->
+    <div class="tabs-modo">
+      <button id="tabTraductor" class="tab-btn activo">🌐 Traductor</button>
+      <button id="tabTutor" class="tab-btn">🗣️ Tutor IA</button>
+    </div>
+
+    <!-- Sub-barra del Modo Traductor -->
+    <div id="controlesTraductor">
+      <button id="btnIdioma" class="btn-idioma">🇪🇸 Español ⇄ 🇺🇸 Inglés</button>
+    </div>
+
+    <!-- Sub-barra del Modo Tutor -->
+    <div id="controlesTutor" style="display: none;">
+      <div class="badge-tutor">Práctica básica en inglés • Habla o escribe</div>
+      <button id="btnReiniciarChat" class="btn-limpiar">🔄 Nueva charla</button>
+    </div>
+
+    <!-- VISTA 1: RESULTADOS DEL TRADUCTOR -->
+    <div id="vistaTraductor">
+      <div class="caja">
+        <div id="etiquetaOrigen" class="etiqueta">Español (origen):</div>
+        <div id="textoOrigen" class="texto">...</div>
+      </div>
+
+      <div class="caja">
+        <div id="etiquetaDestino" class="etiqueta">Inglés (traducción):</div>
+        <div id="textoDestino" class="texto">...</div>
+        <div class="acciones">
+          <button id="btnRepetir" class="btn-secundario">🔊 Escuchar</button>
+          <button id="btnVelocidad" class="btn-secundario btn-velocidad">🐇 1.0x</button>
+          <button id="btnTelegram" class="btn-secundario btn-telegram">✈️ Telegram</button>
+        </div>
+      </div>
+
+      <div id="contenedorHistorial" class="seccion-historial" style="display: none;">
+        <div class="titulo-historial">
+          <span>Últimas traducciones</span>
+        </div>
+        <div id="listaHistorial"></div>
+      </div>
+    </div>
+
+    <!-- VISTA 2: CHAT DEL TUTOR DE CONVERSACIÓN -->
+    <div id="vistaTutor" style="display: none;">
+      <div id="chatMensajes" class="chat-contenedor">
+        <div class="burbuja-ia">
+          <div class="texto-en">Hi! How are you today?</div>
+          <div class="nota-es">💡 Presiona el micrófono y responde en inglés (ej. "I am good, thanks!").</div>
+          <button class="btn-mini" onclick="reproducirVoz('Hi! How are you today?', 'en-US')">🔊 Escuchar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONA DE ENTRADA INFERIOR (Baja con la charla) -->
+    <div class="zona-entrada">
+      <button id="btnHablar" class="btn-principal">🎤 Frase rápida</button>
+      <button id="btnHablarLargo" class="btn-largo">🎙️ Grabar con pausas (Tocar para enviar)</button>
+
+      <div class="fila-manual">
+        <input type="text" id="inputManual" class="input-manual" placeholder="O escribe aquí...">
+        <button id="btnTraducirTexto" class="btn-enviar-texto">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
