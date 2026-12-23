@@ -1,4 +1,4 @@
-const CACHE_NAME = "traductor-voz-v1";
+const CACHE_NAME = "traductor-voz-v2";
 const ARCHIVOS = [
   "./",
   "./index.html",
