@@ -1,4 +1,4 @@
-const CACHE_NAME = "traductor-voz-v2";
+const CACHE_NAME = "traductor-voz-v3";
 const ARCHIVOS = [
   "./",
   "./index.html",
@@ -8,20 +8,26 @@ const ARCHIVOS = [
   "./icon-512.png"
 ];
 
-// Instalar y guardar archivos básicos en caché
 self.addEventListener("install", (evento) => {
+  self.skipWaiting();
   evento.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ARCHIVOS))
   );
 });
 
-// Responder con caché o red (sin bloquear las peticiones a Cloudflare)
+self.addEventListener("activate", (evento) => {
+  evento.waitUntil(
+    caches.keys().then((nombres) => {
+      return Promise.all(
+        nombres.filter((nombre) => nombre !== CACHE_NAME).map((nombre) => caches.delete(nombre))
+      );
+    }).then(() => self.clients.claim())
+  );
+});
+
 self.addEventListener("fetch", (evento) => {
   if (evento.request.method !== "GET") return;
-  
   evento.respondWith(
-    caches.match(evento.request).then((respuesta) => {
-      return respuesta || fetch(evento.request);
-    })
+    fetch(evento.request).catch(() => caches.match(evento.request))
   );
 });
