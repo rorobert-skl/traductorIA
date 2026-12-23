@@ -1,4 +1,4 @@
-const WORKER_URL = "TU_URL_DE_CLOUDFLARE_AQUI"; // <--- PEGA AQUÍ TU URL
+const WORKER_URL = "https://traductor-gemini.rorobert.workers.dev/"; // <--- PEGA AQUÍ TU URL
 
 const tabTraductor = document.getElementById("tabTraductor");
 const tabTutor = document.getElementById("tabTutor");
